@@ -1,0 +1,23 @@
+# Version catalog is a central place for you to declare and version dependencies
+# https://docs.gradle.org/current/userguide/platforms.html#sub:version-catalog
+# https://docs.gradle.org/current/userguide/platforms.html#sub::toml-dependencies-format
+
+[versions]
+kotlin = "2.3.10"
+kotlinxCoroutines = "1.10.2"
+grpc = "1.80.0"
+grpcKotlin = "1.5.0"
+protobuf = "4.34.1"
+
+[libraries]
+kotlinGradlePlugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
+kotlinxCoroutines = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinxCoroutines" }
+grpcKotlinStub = { module = "io.grpc:grpc-kotlin-stub", version.ref = "grpcKotlin" }
+grpcProtobuf = { module = "io.grpc:grpc-protobuf", version.ref = "grpc" }
+grpcStub = { module = "io.grpc:grpc-stub", version.ref = "grpc" }
+protobufJava = { module = "com.google.protobuf:protobuf-java", version.ref = "protobuf" }
+kotlinLogging = { module = "io.github.microutils:kotlin-logging-jvm", version = "3.0.5" }
+slf4jSimple = { module = "org.slf4j:slf4j-simple", version = "2.0.9" }
+
+[plugins]
+googleProtobuf = { id = "com.google.protobuf", version = "0.9.5" }

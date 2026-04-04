@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package iris;
+
+option java_multiple_files = true;
+option java_outer_classname = "StorageProto";
+option java_package = "dev.rodrigotx.iris.proto.storage";
+
+message FileHash {
+  string content_hash = 1;
+}
+
+message EncryptedKey {
+  bytes fingerprint = 1;
+  bytes encrypted_key = 2;
+}
+
+message FileHeader {
+  string content_hash = 1;
+  int64 size = 2;
+  repeated EncryptedKey keys = 3;
+}
+
+message FileData {
+  bytes data = 1;
+}
+
+message FileChunk {
+  oneof chunk {
+    FileHeader header = 1;
+    FileData data = 2;
+  }
+}

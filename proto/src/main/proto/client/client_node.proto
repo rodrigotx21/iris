@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+package iris;
+
+option java_multiple_files = true;
+option java_outer_classname = "NodeProto";
+option java_package = "dev.rodrigotx.iris.proto.client";
+
+import "storage/storage.proto";
+
+service IrisClientService {
+  // Upload encrypted file
+  rpc Upload(stream FileChunk) returns (FileHash);
+
+  // Download encrypted file
+  rpc Download(FileHash) returns (stream FileChunk);
+
+  // Share access with another user
+  rpc Share(ShareRequest) returns (ShareResponse);
+}
+
+message ShareRequest {
+  string content_hash = 1;
+  repeated EncryptedKey keys = 2;
+}
+
+message ShareResponse {}

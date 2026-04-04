@@ -1,0 +1,31 @@
+syntax = "proto3";
+
+package iris;
+
+option java_multiple_files = true;
+option java_outer_classname = "NodeProto";
+option java_package = "dev.rodrigotx.iris.proto.node";
+
+import "storage/storage.proto";
+
+service IrisNodeService {
+  // Retrieve file from another node
+  rpc Retrieve(FileHash) returns (stream FileChunk);
+
+  // Health check
+  rpc Ping(PingRequest) returns (PingResponse);
+
+  // Announce presence (basic discovery)
+  rpc Join(JoinRequest) returns (JoinResponse);
+}
+
+message PingRequest {}
+
+message PingResponse {}
+
+message JoinRequest {
+  string node_id = 1;
+  string address = 2;
+}
+
+message JoinResponse {}
